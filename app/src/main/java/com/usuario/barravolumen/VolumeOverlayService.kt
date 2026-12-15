@@ -523,7 +523,7 @@ class VolumeOverlayService : Service() {
 
         val channels = listOf(
             Triple(AudioManager.STREAM_MUSIC, android.R.drawable.ic_media_play, "Multimedia"),
-            Triple(AudioManager.STREAM_RING, android.R.drawable.ic_lock_ringer_on, "Timbre"),
+            Triple(AudioManager.STREAM_RING, android.R.drawable.ic_lock_silent_mode_off, "Timbre"),
             Triple(AudioManager.STREAM_NOTIFICATION, android.R.drawable.ic_popup_reminder, "Notificaciones"),
             Triple(AudioManager.STREAM_ALARM, android.R.drawable.ic_lock_idle_alarm, "Alarma"),
             Triple(AudioManager.STREAM_VOICE_CALL, android.R.drawable.stat_sys_phone_call, "Llamada")
@@ -755,6 +755,7 @@ class VolumeOverlayService : Service() {
             val edgePad = 2f
 
             when (mode) {
+                Mode.NONE -> Unit
                 Mode.PERCENT -> {
                     textPaint.textSize = (h * 0.56f).coerceIn(22f, 44f)
                     val label = "$percent%"
